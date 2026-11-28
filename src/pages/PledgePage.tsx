@@ -1,254 +1,208 @@
-import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
 import SEO from '../components/SEO';
+import TherapistHeader from '../components/therapist/TherapistHeader';
+import TherapistFooter from '../components/therapist/TherapistFooter';
+
+// Same class strings as the therapist landing page (HomePage.tsx): cream and
+// white bands, hairline stone borders, soft shadows, serif headlines at
+// medium weight, pill buttons, #1b8af1 as the single accent.
+const PRIMARY_BTN =
+  'px-7 py-3.5 bg-stone-900 text-white rounded-full hover:bg-[#1b8af1] transition-colors duration-200 font-semibold inline-flex items-center justify-center gap-2 text-base cursor-pointer';
+const SECONDARY_BTN =
+  'px-7 py-3.5 bg-white text-stone-900 rounded-full border border-stone-300 hover:border-stone-900 transition-colors duration-200 font-semibold inline-flex items-center justify-center gap-2 text-base cursor-pointer';
+const H2 = 'font-serif text-3xl md:text-[2.75rem] font-medium tracking-tight leading-[1.12] text-stone-900 mb-6';
+const SECTION_SUB = 'text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto';
+const EYEBROW = 'text-xs font-semibold uppercase tracking-[0.18em] text-[#1b8af1] mb-5';
+const CARD = 'p-8 rounded-3xl border border-stone-200 shadow-soft';
+const STEP_LABEL = 'inline-block text-xs font-semibold uppercase tracking-[0.18em] text-[#1b8af1] mb-4';
+
+const promises = [
+  {
+    title: 'Your data is encrypted',
+    description: 'Everything you write or say is encrypted at rest and in transit.',
+  },
+  {
+    title: 'We never train AI on your data',
+    description: 'Your entries are never used to train AI models, and never sold to anyone.',
+  },
+  {
+    title: 'You control who sees it',
+    description: 'Nothing reaches a therapist unless you choose to share it, and you can take it back.',
+  },
+];
+
+const privacyPoints = [
+  {
+    title: 'Personal means private',
+    description:
+      'Your journal is stored encrypted, with a separate key for each account, and travels over an encrypted connection. Empath reads your entries only to produce the insights you see.',
+  },
+  {
+    title: 'You decide who has access',
+    description:
+      'By default your data is visible to no one else. If you connect Empath with your therapist, you choose which entries to share, and you can revoke access at any time.',
+  },
+  {
+    title: 'Health data is opt-in',
+    description:
+      'Steps, sleep, and activity from Apple Health are only read if you allow it in your device settings, to help you see patterns alongside your mood. You can disconnect at any time.',
+  },
+];
+
+const aiRules = [
+  {
+    title: 'Good AI is ethical',
+    description: 'It respects human rights, diversity, and the people who use it. We put humans first.',
+  },
+  {
+    title: 'Good AI is human-first',
+    description: 'It helps people. It should never be used in place of them.',
+  },
+  {
+    title: 'Good AI is trustworthy',
+    description: "It respects its user's privacy. We have never sold your data and never will.",
+  },
+  {
+    title: 'Good AI is accessible',
+    description: 'No two people are the same. We are building for everyone.',
+  },
+  {
+    title: 'Good AI is quality',
+    description: 'Nobody needs another stiff, robotic assistant. It should sound like it understands you.',
+  },
+  {
+    title: 'Good AI is useful',
+    description: 'It should solve real problems in a meaningful, effective way.',
+  },
+  {
+    title: 'Good AI is innovative',
+    description: 'There is no point in rebuilding what exists. It should push what is possible.',
+  },
+  {
+    title: 'Good AI is delightful',
+    description: 'Poorly built AI features are everywhere. Using it should feel good.',
+  },
+  {
+    title: 'Good AI is honest',
+    description: 'It is transparent about what it can and cannot do.',
+  },
+  {
+    title: 'Good AI is modern',
+    description: 'It should help you based on the world as it is today.',
+  },
+];
 
 export default function PledgePage() {
-    const [showPledge, setShowPledge] = useState(false);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="flex-grow bg-[#FAF9F6]">
       <SEO
         title="Our Pledge | Empath"
         description="Empath's commitment to user privacy, mental health ethics, and responsible AI."
         path="/pledge"
       />
-      {/* Hero Section */}
-      <div className="relative h-screen flex flex-col items-center justify-center text-center">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/images/earth.jpg"
-            alt="Earth from space"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/50" />
+
+      <TherapistHeader />
+
+      {/* ============ 1. HERO ============ */}
+      <section className="bg-white pt-20 md:pt-28 pb-20 md:pb-24 border-b border-stone-200">
+        <div className="container mx-auto px-4 text-center max-w-4xl">
+          <p className={EYEBROW}>Our privacy pledge</p>
+
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-stone-900 mb-7 leading-[1.08]">
+            Privacy is a right,{' '}
+            <span className="italic text-[#1b8af1] sm:block">not a privilege.</span>
+          </h1>
+
+          <p className="text-lg md:text-xl text-stone-600 max-w-3xl mx-auto leading-relaxed">
+            We built Empath with privacy as a core tenet. Our commitment is to you, and we value your trust above all
+            else.
+          </p>
         </div>
-        
-        <div className="relative z-10 max-w-4xl mx-auto px-4">
-          <div className="mb-8">
-            <span className="inline-block p-2 border border-white/20 rounded-full mb-4">
-              <img 
-                src="/empath-logo.png"
-                alt="Empath Logo"
-                className="w-20 h-20"
-              />
-            </span>
+      </section>
+
+      {/* ============ 2. SUMMARY ============ */}
+      <section className="py-24 bg-[#FAF9F6] border-b border-stone-200">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-14">
+            <p className={EYEBROW}>The short version</p>
+            <h2 className={H2}>Three promises</h2>
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold mb-6">
-            Privacy.
-          </h1>
-          <h1 className="text-5xl md:text-7xl text-gray-400 font-bold mb-6">
-            Our commitment to you
-          </h1>
-          {/* <p className="text-xl md:text-2xl text-gray-300 mb-12">
-            We believe your personal journey should remain exactly that - personal.
-          </p> */}
-          <div className="h-[144px] flex items-center justify-center">
-            {!showPledge ? (
-              <button 
-                className="px-8 py-4 border border-white/20 rounded-full hover:bg-white/10 transition-colors"
-                onClick={() => setShowPledge(true)}
-              >
-                Read our pledge
-              </button>
-            ) : (
-              <div className="animate-fade-in space-y-4 text-lg bg-white/5 p-6 rounded-xl border border-white/10">
-                <p className="animate-slide-up font-medium text-gray-300">
-                  We believe that privacy is a right, not a privilege. Because of this, we built Empath from the ground-up with privacy as a core tenet.
-                </p>
-                <p className="animate-slide-up animation-delay-200 font-medium text-gray-300">
-                  We are a privacy-first company. This should be a given. Our commitment is to you, and we value your trust above all else.
-                </p>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {promises.map((promise, i) => (
+              <div key={promise.title} className={`${CARD} bg-white`}>
+                <span className={STEP_LABEL}>Promise {i + 1}</span>
+                <h3 className="font-serif text-2xl font-medium text-stone-900 mb-3">{promise.title}</h3>
+                <p className="text-stone-600 leading-relaxed">{promise.description}</p>
               </div>
-            )}
+            ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Content Sections */}
-      <div className="max-w-4xl mx-auto px-4 py-24">
-        <div className="space-y-24">
-          {/* Summary Section */}
-          <section>
-            <h2 className="text-2xl text-gray-400 mb-12">Here's a summary...</h2>
-            <div className="space-y-12">
-              <div className="flex gap-6">
-                <span className="text-2xl text-gray-500">1</span>
-                <h3 className="text-4xl font-light">We cannot read your data</h3>
+      {/* ============ 3. HOW WE PROTECT IT ============ */}
+      <section className="py-24 bg-white border-b border-stone-200">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-14">
+            <p className={EYEBROW}>In practice</p>
+            <h2 className={H2}>Your journal stays yours</h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {privacyPoints.map((point) => (
+              <div key={point.title} className={`${CARD} bg-[#FAF9F6]`}>
+                <h3 className="text-lg font-semibold text-stone-900 mb-2">{point.title}</h3>
+                <p className="text-stone-600 leading-relaxed">{point.description}</p>
               </div>
-              
-              <div className="flex gap-6">
-                <span className="text-2xl text-gray-500">2</span>
-                <h3 className="text-4xl font-light">We will never train AI on your data</h3>
-              </div>
-              
-              <div className="flex gap-6">
-                <span className="text-2xl text-gray-500">3</span>
-                <h3 className="text-4xl font-light">You control who sees your data</h3>
-              </div>
-            </div>
-          </section>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          {/* Personal Privacy Section */}
-          <section className="space-y-16">
-            <div>
-              <h2 className="text-5xl font-light mb-6">Personal means private</h2>
-              <p className="text-xl text-gray-400 font-light max-w-3xl">
-                All of your personal data is secured using InformationVault, Empath's military-grade, quantum-resistant encryption technology.
-              </p>
-            </div>
+      {/* ============ 4. AI RULES ============ */}
+      <section className="py-24 bg-[#FAF9F6] border-b border-stone-200">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-14">
+            <p className={EYEBROW}>Responsible AI</p>
+            <h2 className={H2}>The rules we follow for building Empath</h2>
+          </div>
 
-            <div>
-              <h2 className="text-5xl font-light mb-6">You decide who has access</h2>
-              <p className="text-xl text-gray-400 font-light max-w-3xl mb-12">
-                By default, your data remains completely private and inaccessible to others. But if you choose to connect Empath with your therapist, you will have the power to selectively share insights with them. You can revoke access at any time, ensuring your privacy preferences are always respected.
-              </p>
-            </div>
-
-            {/* New Wearables Section */}
-            <div>
-              <h2 className="text-5xl font-light mb-6">Integrations with Wearables</h2>
-              <div className="space-y-8">
-                <p className="text-xl text-gray-400 font-light max-w-3xl">
-                  Our integrations with wearables allow us to gather insights like steps, energy expenditure, and sleep patterns to identify holistic patterns and help you become self-aware in a meaningful way. All data remains encrypted and private.
-                </p>
-                
-                <div className="grid grid-cols-3 gap-8">
-                  <div className="bg-white/5 p-6 rounded-xl border border-white/10">
-                    <h3 className="text-xl font-medium mb-3">Data Collection</h3>
-                    <p className="text-gray-400">
-                      We only collect the data you explicitly allow through your device settings
-                    </p>
-                  </div>
-                  
-                  <div className="bg-white/5 p-6 rounded-xl border border-white/10">
-                    <h3 className="text-xl font-medium mb-3">Data Storage</h3>
-                    <p className="text-gray-400">
-                      All wearable data is encrypted and stored with the same military-grade protection
-                    </p>
-                  </div>
-                  
-                  <div className="bg-white/5 p-6 rounded-xl border border-white/10">
-                    <h3 className="text-xl font-medium mb-3">Your Control</h3>
-                    <p className="text-gray-400">
-                      Disconnect or modify your device connections at any time through settings
-                    </p>
-                  </div>
+          <ol className="grid md:grid-cols-2 gap-x-12 max-w-5xl mx-auto">
+            {aiRules.map((rule, i) => (
+              <li key={rule.title} className="flex items-start gap-4 border-b border-stone-200 py-5">
+                <span className="font-serif text-xl text-stone-400 w-7 flex-shrink-0">{i + 1}</span>
+                <div>
+                  <h3 className="font-semibold text-stone-900">{rule.title}</h3>
+                  <p className="text-stone-600 leading-relaxed mt-1">{rule.description}</p>
                 </div>
-              </div>
-            </div>
-          </section>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-          {/* AI Rules Section - Fixed alignment */}
-          <section>
-            <h2 className="text-5xl font-light mb-24">The rules we're following for building Empath</h2>
-            <div className="space-y-20">
-              {[
-                {
-                  number: "1",
-                  title: "Good AI is ethical",
-                  description: "AI should be designed to respect human rights, diversity, and the individuals that use it. We're prioritizing humans; not robots."
-                },
-                {
-                  number: "2",
-                  title: "Good AI is human-first",
-                  description: "AI should help humans; not robots. AI is revolutionary, but it should never be used in place of humans."
-                },
-                {
-                  number: "3",
-                  title: "Good AI is trustworthy",
-                  description: "AI should be built to respect its user's privacy. We have never and will never sell your data."
-                },
-                {
-                  number: "4",
-                  title: "Good AI is accessible",
-                  description: "No one on this big blue marble is the same. We're building AI for everyone."
-                },
-                {
-                  number: "5",
-                  title: "Good AI is quality",
-                  description: "Who isn't sick of those terrible, robotic-sounding things we see every. single. day? We certainly are."
-                },
-                {
-                  number: "6",
-                  title: "Good AI is useful",
-                  description: "What's the point of AI if it can't help you? AI should be solving real problems, in a meaningful, effective way."
-                },
-                {
-                  number: "7",
-                  title: "Good AI is innovative",
-                  description: "What's the point in just re-creating the wheel? We've got to be pushing the boundaries of what's possible."
-                },
-                {
-                  number: "8",
-                  title: "Good AI is delightful",
-                  description: "We're seeing terribly-built 'AI features' everywhere now. Interacting with AI should be a delightful experience."
-                },
-                {
-                  number: "9",
-                  title: "Good AI is honest",
-                  description: "AI should be transparent, and honest about what it can and can't do."
-                },
-                {
-                  number: "10",
-                  title: "Good AI is modern",
-                  description: "A lot of ultra-modern LLMs are stuck on old training data. AI should be able to help you based on the world today."
-                }
-              ].map((item, index) => (
-                <div key={index} className="grid grid-cols-[2fr,3fr] gap-8 items-start">
-                  <div className="flex gap-4 items-baseline">
-                    <span className="text-2xl text-gray-500 font-light">{item.number}</span>
-                    <h3 className="text-4xl font-light">{item.title}</h3>
-                  </div>
-                  <p className="text-xl text-gray-400 font-light text-right">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Existing Privacy Principles Section */}
-          <section>
-            <h2 className="text-3xl font-bold mb-8">Our Privacy Principles</h2>
-            <div className="prose prose-invert max-w-none">
-              <p className="text-lg text-gray-300">
-                Your privacy is fundamental to our mission. We collect only what's necessary
-                to provide you with a meaningful experience, and we never sell your data.
-              </p>
-              {/* Add more content sections as needed */}
-            </div>
-          </section>
-
-          <section>
-            <h2 className="text-3xl font-bold mb-8">Data Collection & Usage</h2>
-            <div className="prose prose-invert max-w-none">
-              <p className="text-lg text-gray-300">
-                We are transparent about the data we collect and how we use it. Your data
-                is encrypted and stored securely, and you have full control over it.
-              </p>
-              {/* Add more content sections as needed */}
-            </div>
-          </section>
-
-          {/* Add this at the end of your content sections, right after the Data Collection & Usage section */}
-          <section className="mt-24 text-center">
-            <h2 className="text-3xl font-bold mb-8">Want to know more?</h2>
-            <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-              Review our detailed privacy policy for comprehensive information on how we handle your data.
-            </p>
-            <Link 
-              to="/privacy" 
-              className="inline-block px-8 py-4 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-full transition-colors"
-            >
-              Read Full Privacy Policy
+      {/* ============ 5. MORE DETAIL ============ */}
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className={H2}>Want the detail?</h2>
+          <p className={`${SECTION_SUB} mb-9`}>
+            The transparency page shows where your data lives and which providers process it. The privacy policy covers
+            everything else.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4 max-w-xl mx-auto">
+            <Link to="/transparency" className={`${PRIMARY_BTN} flex-1`}>
+              How your data is handled
+              <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </Link>
-          </section>
+            <Link to="/privacy" className={`${SECONDARY_BTN} flex-1`}>
+              Read the privacy policy
+            </Link>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <TherapistFooter />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import AdvisoryPage from './pages/AdvisoryPage';
+import SupportChatFallback from './components/SupportChatFallback';
 import AtmanPage from './pages/AtmanPage';
 import JournalingPage from './pages/JournalingPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
@@ -80,7 +81,7 @@ function App() {
     basePath.startsWith('/atman') ||
     basePath.startsWith('/app') ||
     basePath.startsWith('/blog/') ||
-    ['/', '/therapist', '/advisory', '/about-atman', '/quiz', '/survey', '/upgrade', '/call-me', '/blog', '/blogs'].includes(basePath) ||
+    ['/', '/therapist', '/advisory', '/pledge', '/transparency', '/about-atman', '/quiz', '/survey', '/upgrade', '/call-me', '/blog', '/blogs'].includes(basePath) ||
     phrasePages.some((p) => basePath === `/${p.slug}`);
 
   return (
@@ -114,6 +115,7 @@ function App() {
         ))}
       </Routes>
       {!hideNavbar && <Footer />}
+      <SupportChatFallback />
       <Analytics />
     </div>
   );

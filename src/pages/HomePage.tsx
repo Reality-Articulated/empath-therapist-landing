@@ -52,6 +52,8 @@ import {
 } from 'lucide-react';
 
 const DASHBOARD_URL = 'https://app.empathdash.com/';
+// Therapist sign-up on the dashboard, behind every "Try it first" link.
+const SIGNUP_URL = 'https://app.empathdash.com/signup';
 const ENTERPRISE_MAILTO = `mailto:div@myempath.co?subject=${encodeURIComponent('Empath enterprise pricing')}`;
 const APP_STORE_URL = 'https://apps.apple.com/us/app/empath-ai-diary-for-your-mind/id6472873287';
 
@@ -269,7 +271,17 @@ export default function HomePage() {
             </button>
           </div>
           <p className="text-sm text-stone-500 mt-4">
-            2 client seats free forever. No card.
+            Or{' '}
+            <a
+              href={SIGNUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => posthog.capture('therapist_cta_clicked', { cta: 'try_it_first', location: 'hero' })}
+              className="font-semibold text-[#1b8af1] hover:underline"
+            >
+              try it first
+            </a>
+            : create your free account now. 2 client seats free forever. No card.
           </p>
         </div>
 
@@ -958,6 +970,19 @@ export default function HomePage() {
                 See a sample brief
               </button>
             </div>
+            <p className="text-stone-300 mt-6">
+              Or{' '}
+              <a
+                href={SIGNUP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => posthog.capture('therapist_cta_clicked', { cta: 'try_it_first', location: 'final' })}
+                className="font-semibold text-white underline underline-offset-4 hover:no-underline"
+              >
+                try it first
+              </a>
+              : create your free account now. No card.
+            </p>
           </div>
         </div>
       </section>

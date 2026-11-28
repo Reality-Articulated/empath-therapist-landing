@@ -5,6 +5,8 @@ import { openSupportChat } from '../../utils/supportChat';
 import { THERAPIST_BOOKING_URL } from '../../utils/therapistBooking';
 
 const CONTACT_EMAIL = 'div@myempath.co';
+// Therapist sign-up on the dashboard, for people who would rather start alone.
+const SIGNUP_URL = 'https://app.empathdash.com/signup';
 const EMAIL_SUBJECT = 'Early access to Empath for my practice';
 const CHAT_PREFILL = "Hi Div, I'd like early access to Empath for my practice. ";
 
@@ -148,7 +150,19 @@ export default function EarlyAccessModal({
           )}
         </div>
 
-        <p className="text-sm text-stone-500 mt-6 text-center">2 client seats free forever. No card.</p>
+        <p className="text-sm text-stone-500 mt-6 text-center">
+          Rather{' '}
+          <a
+            href={SIGNUP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => posthog.capture('therapist_cta_clicked', { cta: 'try_it_first', location: `early_access_modal_${location}` })}
+            className="font-semibold text-[#1b8af1] hover:underline"
+          >
+            try it first
+          </a>
+          ? Create your free account now. 2 client seats free forever. No card.
+        </p>
       </div>
     </div>
   );

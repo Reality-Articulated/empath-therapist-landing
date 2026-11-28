@@ -134,7 +134,7 @@ const staticRoutes = [
   {
     path: '/transparency',
     title: 'AI Transparency | Empath',
-    description: 'Which AI models Empath uses, what data they see, and the BAAs that protect your information.',
+    description: 'Where Empath stores your data, which AI providers process it, and what you control.',
   },
   {
     path: '/privacy',
