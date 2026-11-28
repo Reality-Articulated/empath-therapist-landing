@@ -1,8 +1,11 @@
 // Interactive "try Empath right here" demo: an Empath-styled chat card the
 // visitor drives with hardcoded option buttons (no free-text input). Tapping
 // an option plays their message into the chat, shows a typing indicator,
-// then Empath's canned reply. Two turns per branch (opener → follow-up),
-// then the CTA sends the visitor to the App Store.
+// then Empath's canned reply. The demo plays a made-up person with a few
+// months of journal history, so replies show what Empath remembers (the
+// `recall` line under each one). Two turns per branch (opener → follow-up),
+// then, where the follow-up has one, "save this as a journal entry" shows
+// the entry Empath wrote from the chat. The CTA then goes to the App Store.
 //
 // The chat chrome deliberately matches the site's Empath brand (light card,
 // hairline stone borders, #1b8af1 accents, soft shadows), NOT WhatsApp — the WhatsApp
@@ -12,7 +15,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import posthog from 'posthog-js';
-import { Brain, Lock, ArrowUp, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Brain, Lock, ArrowUp, ChevronLeft, ChevronRight, BookOpen, Sparkles } from 'lucide-react';
 import logo from '../../public/empath-logo.png';
 import { useJournalingCopy } from '../i18n/copy';
 import { JournalingCopy } from '../i18n/copy/journaling.en';
@@ -21,8 +24,9 @@ const APP_STORE_URL = 'https://apps.apple.com/us/app/empath-ai-diary-for-your-mi
 
 type Branch = JournalingCopy['tryIt']['branches'][number];
 type FollowUp = Branch['followUps'][number];
-type Stage = 'start' | 'followup' | 'done';
-type Msg = { from: 'user' | 'empath'; text: string };
+type Journal = NonNullable<FollowUp['journal']>;
+type Stage = 'start' | 'followup' | 'save' | 'done';
+type Msg = { from: 'user' | 'empath'; text: string; recall?: string; journal?: Journal };
 
 const TYPING_MS = 1300;
 
@@ -39,6 +43,36 @@ const EmpathBubble = ({ children }: { children: React.ReactNode }) => (
     </div>
     <div className="bg-white border border-stone-200 rounded-2xl rounded-bl-sm px-4 py-2.5 text-sm text-stone-700 leading-relaxed">
       {children}
+    </div>
+  </div>
+);
+
+// "Where I know this from": the line that makes the reply read as memory.
+const RecallNote = ({ text }: { text: string }) => (
+  <p className="ml-9 mt-1.5 flex items-center gap-1.5 text-[11px] font-medium text-stone-400">
+    <Sparkles className="w-3 h-3 text-[#1b8af1] shrink-0" aria-hidden="true" />
+    {text}
+  </p>
+);
+
+// The entry Empath wrote from the chat, shown after "save this as a journal entry".
+const JournalCard = ({ journal, savedLabel, when }: { journal: Journal; savedLabel: string; when: string }) => (
+  <div className="ml-9 mt-2 max-w-[85%] rounded-2xl border border-stone-200 bg-white p-4 shadow-soft">
+    <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1b8af1]">
+      <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      {savedLabel}
+    </p>
+    <p className="mt-2 font-serif text-lg font-medium leading-snug text-stone-900">{journal.title}</p>
+    <p className="mt-1 text-xs text-stone-500">
+      {when} · {journal.mood}
+    </p>
+    <p className="mt-2 text-sm leading-relaxed text-stone-600">{journal.summary}</p>
+    <div className="mt-3 flex flex-wrap gap-1.5">
+      {journal.tags.map((tag) => (
+        <span key={tag} className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-600">
+          {tag}
+        </span>
+      ))}
     </div>
   </div>
 );
@@ -69,6 +103,8 @@ export default function TryEmpathDemo({ className = '' }: { className?: string }
   const [typing, setTyping] = useState(false);
   const [branch, setBranch] = useState<Branch | null>(null);
   const [stage, setStage] = useState<Stage>('start');
+  // The follow-up whose chat can be saved as an entry, while that offer is up.
+  const [pendingJournal, setPendingJournal] = useState<Journal | null>(null);
   const timerRef = useRef<number>();
   const chatRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
@@ -116,12 +152,12 @@ export default function TryEmpathDemo({ className = '' }: { className?: string }
     chatRef.current?.scrollTo({ top: chatRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages, typing]);
 
-  const playExchange = (userText: string, reply: string, after: () => void) => {
+  const playExchange = (userText: string, reply: Omit<Msg, 'from'>, after: () => void) => {
     setMessages((prev) => [...prev, { from: 'user', text: userText }]);
     setTyping(true);
     timerRef.current = window.setTimeout(() => {
       setTyping(false);
-      setMessages((prev) => [...prev, { from: 'empath', text: reply }]);
+      setMessages((prev) => [...prev, { from: 'empath', ...reply }]);
       after();
     }, TYPING_MS);
   };
@@ -129,15 +165,32 @@ export default function TryEmpathDemo({ className = '' }: { className?: string }
   const pickBranch = (b: Branch) => {
     posthog.capture('tryit_demo_option_clicked', { opener: b.key, step: 'opener' });
     setBranch(b);
-    playExchange(b.userText, b.reply, () => setStage('followup'));
+    playExchange(b.userText, { text: b.reply, recall: b.recall }, () => setStage('followup'));
   };
 
   const pickFollowUp = (f: FollowUp) => {
     if (!branch) return;
     posthog.capture('tryit_demo_option_clicked', { opener: branch.key, step: 'followup', followup: f.key });
-    playExchange(f.userText, f.reply, () => {
+    const journal = f.journal;
+    playExchange(f.userText, { text: f.reply, recall: f.recall }, () => {
+      if (journal) {
+        setPendingJournal(journal);
+        setStage('save');
+        return;
+      }
       setStage('done');
-      posthog.capture('tryit_demo_completed', { opener: branch.key, followup: f.key });
+      posthog.capture('tryit_demo_completed', { opener: branch.key, followup: f.key, saved_journal: false });
+    });
+  };
+
+  const saveJournal = () => {
+    if (!branch || !pendingJournal) return;
+    const journal = pendingJournal;
+    posthog.capture('tryit_demo_option_clicked', { opener: branch.key, step: 'save_journal' });
+    playExchange(tryIt.saveUserText, { text: tryIt.saveReply, journal }, () => {
+      setPendingJournal(null);
+      setStage('done');
+      posthog.capture('tryit_demo_completed', { opener: branch.key, saved_journal: true });
     });
   };
 
@@ -147,6 +200,7 @@ export default function TryEmpathDemo({ className = '' }: { className?: string }
     setMessages([{ from: 'empath', text: tryIt.greeting }]);
     setTyping(false);
     setBranch(null);
+    setPendingJournal(null);
     setStage('start');
   };
 
@@ -189,6 +243,10 @@ export default function TryEmpathDemo({ className = '' }: { className?: string }
           {messages.map((msg, i) => (
             <motion.div key={i} {...bubbleIn} className="flex flex-col shrink-0">
               {msg.from === 'empath' ? <EmpathBubble>{msg.text}</EmpathBubble> : <UserBubble text={msg.text} />}
+              {msg.recall && <RecallNote text={msg.recall} />}
+              {msg.journal && (
+                <JournalCard journal={msg.journal} savedLabel={tryIt.journalSaved} when={tryIt.journalWhen} />
+              )}
             </motion.div>
           ))}
           {typing && (
@@ -212,7 +270,7 @@ export default function TryEmpathDemo({ className = '' }: { className?: string }
           {stage !== 'done' ? (
             <>
               <p className="text-xs text-stone-400 font-semibold uppercase tracking-[0.14em] mb-2 text-center px-4">
-                {stage === 'start' ? tryIt.pickPrompt : tryIt.followUpPrompt}
+                {stage === 'start' ? tryIt.pickPrompt : stage === 'save' ? tryIt.savePrompt : tryIt.followUpPrompt}
               </p>
               <div className="relative">
                 {/* Arrows are a mouse affordance only — keyboard/SR users tab
@@ -253,13 +311,15 @@ export default function TryEmpathDemo({ className = '' }: { className?: string }
                       they don't. Padding lives here so the last chip isn't
                       clipped by the scroll container. */}
                   <div className="flex gap-2 w-max mx-auto py-1 px-5">
-                    {(stage === 'start' ? tryIt.branches : branch?.followUps ?? []).map((o) =>
-                      optionButton(
-                        o.option,
-                        () => (stage === 'start' ? pickBranch(o as Branch) : pickFollowUp(o as FollowUp)),
-                        o.key
-                      )
-                    )}
+                    {stage === 'save'
+                      ? optionButton(tryIt.saveOption, saveJournal, 'save-journal')
+                      : (stage === 'start' ? tryIt.branches : branch?.followUps ?? []).map((o) =>
+                          optionButton(
+                            o.option,
+                            () => (stage === 'start' ? pickBranch(o as Branch) : pickFollowUp(o as FollowUp)),
+                            o.key
+                          )
+                        )}
                   </div>
                 </div>
               </div>
@@ -294,7 +354,7 @@ export default function TryEmpathDemo({ className = '' }: { className?: string }
           transition={{ duration: 0.3 }}
           className="flex flex-col items-center mt-8"
         >
-          <p className="text-stone-700 font-medium text-center mb-4">{tryIt.ctaLead}</p>
+          <p className="text-stone-700 font-medium text-center mb-4 max-w-md">{tryIt.ctaLead}</p>
           <a
             href={APP_STORE_URL}
             target="_blank"

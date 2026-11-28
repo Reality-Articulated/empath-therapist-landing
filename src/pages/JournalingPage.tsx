@@ -295,9 +295,12 @@ export default function JournalingPage() {
         </motion.div>
       </motion.section>
 
-      {/* --- 2. SPOTLIGHT: AI COMPANION --- */}
-      {/* The interactive chat demo is this spotlight's visual. */}
-      <section id="features" className="scroll-mt-20 border-t border-stone-200 bg-white py-24 md:py-32">
+      {/* --- 2. THERAPIST CONNECTION --- */}
+      {/* The one tinted band on the page, so this section reads as its own
+          chapter. The weekly summary is a coded mock, not a screenshot. */}
+      {/* The header's Features link lands here, on the first section after the hero. */}
+      <div id="features" className="scroll-mt-20" aria-hidden="true" />
+      <section id="therapist-connection" className="scroll-mt-20 bg-[#EEF5FE] py-24 md:py-32">
         <div className="container mx-auto px-4">
           <motion.div
             className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-20"
@@ -308,15 +311,69 @@ export default function JournalingPage() {
           >
             <motion.div variants={fadeUp}>
               <SpotlightText
-                eyebrow={h.companion.eyebrow}
-                title={h.companion.title}
-                body={h.companion.body}
-                points={h.companion.points}
+                eyebrow={h.therapist.eyebrow}
+                title={h.therapist.title}
+                body={c.feature6.sub}
+                points={c.feature6.items}
               />
+
+              <ul className="mt-8 flex flex-wrap gap-2">
+                {c.feature6.privacyBadges.map((badge) => (
+                  <li
+                    key={badge}
+                    className="flex items-center gap-1.5 rounded-full border border-blue-200 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-stone-700"
+                  >
+                    <ShieldCheck className="h-4 w-4 text-[#1b8af1]" />
+                    {badge}
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-8 text-stone-600">
+                {h.therapist.linkLead}{' '}
+                <Link to="/therapist" className="inline-flex items-center gap-1 font-semibold text-[#1b8af1] hover:underline">
+                  {h.therapist.link}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </p>
             </motion.div>
-            <motion.div variants={fadeUp} className="min-w-0">
-              <TryEmpathDemo />
-              <p className="mx-auto mt-5 max-w-md text-center text-sm text-stone-500">{h.companion.demoNote}</p>
+
+            <motion.div variants={fadeUp}>
+              <div className="mx-auto max-w-md rounded-3xl border border-stone-200 bg-white p-7 shadow-lift">
+                <div className="mb-6 flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-50">
+                    <FileText className="h-5 w-5 text-[#1b8af1]" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-stone-900">{c.feature6.mockTitle}</p>
+                    <p className="text-xs text-stone-500">{c.feature6.mockSub}</p>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="rounded-2xl bg-[#FAF9F6] p-4">
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">{c.feature6.mockMoodLabel}</p>
+                    <p className="text-sm leading-relaxed text-stone-700">{c.feature6.mockMoodText}</p>
+                  </div>
+
+                  <div className="rounded-2xl bg-[#FAF9F6] p-4">
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">{c.feature6.mockMomentsLabel}</p>
+                    <ul className="space-y-2">
+                      {c.feature6.mockMoments.map((moment) => (
+                        <li key={moment} className="flex items-start gap-2 text-sm leading-relaxed text-stone-700">
+                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#1b8af1]" />
+                          {moment}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4">
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1b8af1]">{c.feature6.mockFocusLabel}</p>
+                    <p className="text-sm leading-relaxed text-stone-700">{c.feature6.mockFocusText}</p>
+                  </div>
+                </div>
+              </div>
             </motion.div>
           </motion.div>
         </div>
@@ -477,10 +534,9 @@ export default function JournalingPage() {
         </div>
       </section>
 
-      {/* --- 6. THERAPIST CONNECTION --- */}
-      {/* The one tinted band on the page, so this section reads as its own
-          chapter. The weekly summary is a coded mock, not a screenshot. */}
-      <section id="therapist-connection" className="scroll-mt-20 bg-[#EEF5FE] py-24 md:py-32">
+      {/* --- 6. SPOTLIGHT: AI COMPANION --- */}
+      {/* The interactive chat demo is this spotlight's visual. */}
+      <section id="ai-companion" className="scroll-mt-20 border-t border-stone-200 bg-white py-24 md:py-32">
         <div className="container mx-auto px-4">
           <motion.div
             className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-20"
@@ -491,76 +547,22 @@ export default function JournalingPage() {
           >
             <motion.div variants={fadeUp}>
               <SpotlightText
-                eyebrow={h.therapist.eyebrow}
-                title={h.therapist.title}
-                body={c.feature6.sub}
-                points={c.feature6.items}
+                eyebrow={h.companion.eyebrow}
+                title={h.companion.title}
+                body={h.companion.body}
+                points={h.companion.points}
               />
-
-              <ul className="mt-8 flex flex-wrap gap-2">
-                {c.feature6.privacyBadges.map((badge) => (
-                  <li
-                    key={badge}
-                    className="flex items-center gap-1.5 rounded-full border border-blue-200 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-stone-700"
-                  >
-                    <ShieldCheck className="h-4 w-4 text-[#1b8af1]" />
-                    {badge}
-                  </li>
-                ))}
-              </ul>
-
-              <p className="mt-8 text-stone-600">
-                {h.therapist.linkLead}{' '}
-                <Link to="/therapist" className="inline-flex items-center gap-1 font-semibold text-[#1b8af1] hover:underline">
-                  {h.therapist.link}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </p>
             </motion.div>
-
-            <motion.div variants={fadeUp}>
-              <div className="mx-auto max-w-md rounded-3xl border border-stone-200 bg-white p-7 shadow-lift">
-                <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-50">
-                    <FileText className="h-5 w-5 text-[#1b8af1]" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-stone-900">{c.feature6.mockTitle}</p>
-                    <p className="text-xs text-stone-500">{c.feature6.mockSub}</p>
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="rounded-2xl bg-[#FAF9F6] p-4">
-                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">{c.feature6.mockMoodLabel}</p>
-                    <p className="text-sm leading-relaxed text-stone-700">{c.feature6.mockMoodText}</p>
-                  </div>
-
-                  <div className="rounded-2xl bg-[#FAF9F6] p-4">
-                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">{c.feature6.mockMomentsLabel}</p>
-                    <ul className="space-y-2">
-                      {c.feature6.mockMoments.map((moment) => (
-                        <li key={moment} className="flex items-start gap-2 text-sm leading-relaxed text-stone-700">
-                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#1b8af1]" />
-                          {moment}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4">
-                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1b8af1]">{c.feature6.mockFocusLabel}</p>
-                    <p className="text-sm leading-relaxed text-stone-700">{c.feature6.mockFocusText}</p>
-                  </div>
-                </div>
-              </div>
+            <motion.div variants={fadeUp} className="min-w-0">
+              <TryEmpathDemo />
+              <p className="mx-auto mt-5 max-w-md text-center text-sm text-stone-500">{h.companion.demoNote}</p>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
       {/* --- 7. EVERYTHING ELSE --- */}
-      <section className="bg-white py-24 md:py-32">
+      <section className="border-t border-stone-200 bg-white py-24 md:py-32">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto mb-16 max-w-2xl text-center">
