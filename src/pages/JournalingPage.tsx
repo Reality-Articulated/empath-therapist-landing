@@ -39,7 +39,7 @@ import PhoneScreenshot from '../components/PhoneScreenshot';
 import DesktopQRCodes from '../components/DesktopQRCodes';
 import { WhatsAppIcon, AppleIcon } from '../components/ChannelIcons';
 import { useJournalingCopy } from '../i18n/copy';
-import { heroExperimentV3 } from '../i18n/copy/journaling.en';
+import { heroExperimentV4 } from '../i18n/copy/journaling.en';
 import { openSupportChat } from '../utils/supportChat';
 import { SMS_ENABLED } from '../utils/channels';
 import { useIsUSVisitor } from '../utils/geo';
@@ -113,19 +113,19 @@ function SpotlightText({
 export default function JournalingPage() {
   const c = useJournalingCopy();
   const h = c.home;
-  // PostHog experiment `landing-hero-copy-3`: 16-arm test (the v2 winner
-  // "chatgpt-context" carried forward as `control`, plus 15 new challengers)
-  // swapping the hero H1 only (the subheadline that says what Empath is
-  // is shared by every arm). Anything else (control, flag missing, flags
-  // not yet loaded, bots, unmatched variant key) renders the default hero,
-  // which is also what the prerendered HTML contains, so SEO snapshots stay
-  // stable. Existing CTA click events carry the active flag, so they double
-  // as goal metrics.
-  // (v1 flag `landing-hero-copy` retired 2026-08-09; v2 `landing-hero-copy-2`
-  // retired once `chatgpt-context` won and became v3's `control`.)
-  const heroVariant = useFeatureFlagVariantKey('landing-hero-copy-3');
+  // PostHog experiment `landing-hero-copy-4`: 4-arm test (the three v3
+  // leaders plus one therapy-focused headline) swapping the hero H1 only
+  // (the subheadline that says what Empath is is shared by every arm).
+  // Anything else (flag missing, flags not yet loaded, bots, unmatched
+  // variant key) renders the default hero, which is also what the
+  // prerendered HTML contains, so SEO snapshots stay stable. Existing CTA
+  // click events carry the active flag, so they double as goal metrics.
+  // (v1 `landing-hero-copy` retired 2026-08-09; v2 `landing-hero-copy-2`
+  // retired when `chatgpt-context` won; v3 `landing-hero-copy-3`, 16 arms,
+  // retired 2026-11-29 with no significant winner.)
+  const heroVariant = useFeatureFlagVariantKey('landing-hero-copy-4');
   const heroHeadline =
-    typeof heroVariant === 'string' && heroExperimentV3[heroVariant] ? heroExperimentV3[heroVariant] : c.hero;
+    typeof heroVariant === 'string' && heroExperimentV4[heroVariant] ? heroExperimentV4[heroVariant] : c.hero;
   const refCode = getChannelRefCode();
   // The phone number only takes US calls: hide the call link entirely for
   // everyone else rather than showing one that won't work. Defaults to

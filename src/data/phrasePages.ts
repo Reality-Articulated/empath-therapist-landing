@@ -6,11 +6,11 @@
 //   - scripts/generate-sitemap.mjs (staticRoutes entries)
 //   - scripts/prerender.mjs (staticRoutes entries, incl. title/description)
 //
-// Same phrases double as the copy for PostHog experiment `landing-hero-copy-3`
-// (see heroExperimentV3 in src/i18n/copy/journaling.en.ts) — that experiment
-// is a separate mechanism (a runtime A/B swap on the homepage hero) from
-// these pages (fixed, always-indexed content at their own URL). Keeping the
-// wording consistent between the two is intentional, not required.
+// These phrases started as the arms of the retired PostHog experiment
+// `landing-hero-copy-3` (a runtime A/B swap on the homepage hero). The pages
+// here are a separate mechanism: fixed, always-indexed content at their own
+// URL. The current hero test is `heroExperimentV4` in
+// src/i18n/copy/journaling.en.ts.
 //
 // `intro` must be genuinely unique per page (not just a swapped headline) —
 // near-duplicate pages risk being treated as thin/duplicate content by

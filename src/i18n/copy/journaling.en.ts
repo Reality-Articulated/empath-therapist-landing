@@ -1100,79 +1100,31 @@ export const journalingEn = {
   },
 };
 
-// PostHog experiment `landing-hero-copy-3` (English only, per-locale
-// translation intentionally skipped): swaps ONLY the hero H1,
-// same mechanism as the retired v2 `heroExperiment`. Deliberately NOT a key
-// on `journalingEn` / `JournalingCopy` — keeping it a standalone export means
-// the other 6 locale catalogs never need to implement it. `control` carries
-// forward the v2 winner ("tired of re-explaining to ChatGPT") as the v3
-// anchor; JournalingPage falls back to `hero` (the true default) whenever
-// locale isn't 'en' or the variant key doesn't match one of these.
-export const heroExperimentV3: Record<string, { h1Pre: string; h1Highlight: string }> = {
+// PostHog experiment `landing-hero-copy-4`: swaps ONLY the hero H1.
+// Deliberately NOT a key on `journalingEn` / `JournalingCopy`. Four arms:
+// the three leaders from v3 (16 arms, no significant winner at this traffic)
+// plus one therapy-focused headline that matches the "Make every session
+// count." section under the hero. PostHog needs an arm keyed `control`, so
+// the v3 leader ("Wish your AI actually knew you?") takes that key.
+// JournalingPage falls back to `hero` (the true default) whenever the
+// variant key doesn't match one of these. Keep the keys in sync with
+// scripts/create-hero-experiment-v4.mjs.
+export const heroExperimentV4: Record<string, { h1Pre: string; h1Highlight: string }> = {
   control: {
-    h1Pre: 'Tired of re-explaining yourself',
-    h1Highlight: 'to ChatGPT?',
-  },
-  'no-one-to-talk-to': {
-    h1Pre: 'No one to talk to',
-    h1Highlight: 'at 2 AM?',
-  },
-  overthinking: {
-    h1Pre: "Can't stop",
-    h1Highlight: 'overthinking?',
-  },
-  'too-much': {
-    h1Pre: 'Afraid of being',
-    h1Highlight: 'too much?',
-  },
-  doomscrolling: {
-    h1Pre: 'Doomscrolling instead of',
-    h1Highlight: 'dealing with it?',
-  },
-  'high-functioning': {
-    h1Pre: 'Fine on the outside,',
-    h1Highlight: 'not so fine inside?',
-  },
-  'bottling-up': {
-    h1Pre: 'Tired of bottling',
-    h1Highlight: 'it all up?',
-  },
-  'faking-it': {
-    h1Pre: "Feel like you're",
-    h1Highlight: 'faking it?',
-  },
-  'no-one-gets-it': {
-    h1Pre: 'Feel like no one',
-    h1Highlight: 'actually gets it?',
-  },
-  'googling-feelings': {
-    h1Pre: 'Googling your feelings',
-    h1Highlight: 'at 3 AM?',
-  },
-  'ai-is-normal-now': {
-    h1Pre: "Everyone's talking to AI now.",
-    h1Highlight: 'Why not about this?',
-  },
-  'ai-forgets-you': {
-    h1Pre: 'Tired of AI',
-    h1Highlight: 'that forgets you?',
-  },
-  'ai-knows-you': {
     h1Pre: 'Wish your AI',
     h1Highlight: 'actually knew you?',
-  },
-  'chatgpt-therapist': {
-    h1Pre: 'Using ChatGPT as',
-    h1Highlight: 'your therapist?',
-  },
-  'ai-chats-disappear': {
-    h1Pre: 'Your AI chats',
-    h1Highlight: "don't have to disappear",
   },
   'venting-chatbot': {
     h1Pre: 'Venting into a chatbot',
     h1Highlight: 'that forgets by tomorrow?',
   },
+  'ai-chats-disappear': {
+    h1Pre: 'Your AI chats',
+    h1Highlight: "don't have to disappear",
+  },
+  'therapy-session-count': {
+    h1Pre: 'Make every therapy session',
+    h1Highlight: 'count.',
+  },
 };
-
 export type JournalingCopy = typeof journalingEn;
