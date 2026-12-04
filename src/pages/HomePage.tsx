@@ -21,6 +21,7 @@ import { openSupportChat } from '../utils/supportChat';
 
 import {
   Clock,
+  ClipboardCheck,
   TrendingUp,
   Users,
   HeartPulse,
@@ -145,6 +146,13 @@ const features = [
     title: 'White-Label Practice Extension',
     description: "Offer Empath under your own practice's name and colors, a premium touch that extends your care between sessions instead of ending at the door.",
   },
+  {
+    icon: ClipboardCheck,
+    tint: 'bg-blue-50 text-[#1b8af1]',
+    title: 'PHQ-9 and GAD-7, on your schedule',
+    description: 'Schedule a standard screener once, weekly, or every few weeks. The client answers it in their app, you see every score on a calendar and a trend, and a change beyond measurement noise is called out. Record an in-session result or correct an answer yourself, with the original kept.',
+    wide: true,
+  },
 ];
 
 const offerItems = [
@@ -182,6 +190,10 @@ const faqs = [
   {
     q: 'What do I actually see before a session?',
     a: 'A short, plain-language brief: mood trends, notable events, people who came up, and a couple of signals worth raising, built from what your client shared since you last met. No raw transcripts unless you want them.',
+  },
+  {
+    q: 'Can I run PHQ-9 or GAD-7 through Empath?',
+    a: "Yes. From a client's page you schedule the PHQ-9 or GAD-7 once, weekly, every two weeks, monthly, or on your own interval, with a start day and a reminder time. The client gets a reminder in their app, answers it there, and the score lands on your dashboard: a calendar of every administration, a trend per measure with severity bands, and a note when a change is beyond measurement noise. You can also record a result taken in session or correct an answer, and the original is always kept. These are self-report measures, not assessments, and they are shared with you regardless of the client's sharing window because you asked for them.",
   },
   {
     q: "Can I offer this under my own practice's brand?",
@@ -642,7 +654,7 @@ export default function HomePage() {
               {features.map((feature) => (
                 <div
                   key={feature.title}
-                  className="bg-white p-8 rounded-3xl border border-stone-200 shadow-soft"
+                  className={`bg-white p-8 rounded-3xl border border-stone-200 shadow-soft ${feature.wide ? 'md:col-span-2' : ''}`}
                 >
                   <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 ${feature.tint}`}>
                     <feature.icon className="w-7 h-7" aria-hidden="true" />
@@ -837,6 +849,7 @@ export default function HomePage() {
                     'Mood, journal, and health timelines',
                     "Ask-your-data chat, for questions about a client's entries",
                     'Case Compass, session prep ideas that cite entries',
+                    'PHQ-9 and GAD-7 screeners on the schedule you set, trended over time',
                     'Connect code, email invites, and your practice branding',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3">
