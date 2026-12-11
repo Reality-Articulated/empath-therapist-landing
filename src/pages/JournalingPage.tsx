@@ -244,9 +244,12 @@ export default function JournalingPage() {
         variants={stagger}
       >
         <div className="container mx-auto max-w-4xl px-4 text-center">
+          <motion.p variants={fadeUp} className={EYEBROW}>
+            {h.hero.tagline}
+          </motion.p>
           <motion.h1
             variants={fadeUp}
-            className="font-serif text-5xl font-medium leading-[1.05] tracking-tight text-stone-900 sm:text-6xl md:text-7xl"
+            className="mt-5 font-serif text-5xl font-medium leading-[1.05] tracking-tight text-stone-900 sm:text-6xl md:text-7xl"
           >
             {heroHeadline.h1Pre}{' '}
             <span className="italic text-[#1b8af1]">{heroHeadline.h1Highlight}</span>

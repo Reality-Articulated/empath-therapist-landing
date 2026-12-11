@@ -30,8 +30,8 @@ export interface ChatMessage {
 
 export const journalingEn = {
   seo: {
-    title: 'Empath: AI Journal & Mood Tracker with Deeper Insights and an AI Companion',
-    description: 'Empath is an AI-powered journal and mood tracker. Journal by WhatsApp, Telegram, phone call, or in the app. Get Deeper Insights, mood analysis, people mentions, a journal map, day colors, weather on every entry, and an AI companion you can chat with any time.',
+    title: 'Empath: AI Journal, Mood Tracker & AI Companion',
+    description: 'Everything for your mind. Empath is an AI journal, mood tracker, and AI companion that remembers you. Journal by voice, text, or WhatsApp and see your patterns.',
     keywords: 'AI journal app, AI diary, mood tracker app, mood analysis, deeper insights, journal map, day colors, mood journal with weather, location mood tracking, people mentions journal, AI companion, AI chat journal, voice journaling, WhatsApp journal, Telegram journal, journaling by phone call, journaling habit tracker, AI that remembers you, using chatgpt as a therapist',
   },
 
@@ -45,9 +45,9 @@ export const journalingEn = {
   },
 
   hero: {
-    h1Pre: 'The journal you',
-    h1Highlight: "won't quit.",
-    sub: 'Empath is an AI-powered journal and mood tracker. Type, talk, or message your entries. Empath remembers every one, shows you the patterns in your moods, and doubles as an AI companion you can chat with any time.',
+    h1Pre: 'Everything for',
+    h1Highlight: 'your mind.',
+    sub: "Empath is a journal, mood tracker, and AI companion that remembers everything you tell it. Talk things through, track how you feel, and see the patterns you'd never spot on your own.",
     mobileLead: 'Start your first entry. Just call or send a message.',
     call: 'Call',
     text: 'Text',
@@ -808,7 +808,7 @@ export const journalingEn = {
       },
       {
         q: 'Can I use it without a therapist?',
-        a: 'Absolutely! Empath works great as a standalone journaling and self-reflection tool. You can connect with a therapist later if you choose.',
+        a: 'Absolutely! Empath works on its own as an AI companion, journal, and mood tracker. You can connect with a therapist later if you choose.',
       },
       {
         q: 'Is my data private and secure?',
@@ -865,7 +865,7 @@ export const journalingEn = {
 
   finalCta: {
     title: "Whatever's On Your Mind, It's One Message Away",
-    sub: 'Capture it by message or call, then open the app for the part that makes it Empath: Deeper Insights, mood analysis, and the people who shape your days.',
+    sub: 'Talk it through, track how you feel, and see the patterns you would never spot on your own. Everything for your mind, in one private place.',
     downloadFree: 'Download Free on App Store',
     justSayHi: 'Just say hi',
     noCreditCard: 'No credit card',
@@ -894,6 +894,9 @@ export const journalingEn = {
       privacy: 'Privacy',
     },
     hero: {
+      // The tools in one line, shown as the small eyebrow above the H1
+      // (shared by every arm of the hero headline test).
+      tagline: 'Journal · Mood tracker · AI companion · Insights',
       orWhatsapp: 'or start on WhatsApp',
       proof: ['Free on iPhone', 'Encrypted and private', 'Never used to train AI'],
       // Alt text for the three hero screenshots, left to right.
@@ -1060,7 +1063,7 @@ export const journalingEn = {
       ],
     },
     channels: {
-      eyebrow: 'Journal from anywhere',
+      eyebrow: 'Talk to Empath from anywhere',
       title: 'Use the apps you already open.',
       body: 'Send it like you would text a friend: a late-night spiral, a voice note, a rough day. Empath listens, asks the follow-up a friend would, and saves it privately to your journal.',
       examplesNote: 'Example conversations shown.',
@@ -1070,7 +1073,7 @@ export const journalingEn = {
     },
     privacy: {
       eyebrow: 'Private by design',
-      title: 'Your journal has one reader: you.',
+      title: 'What you share has one reader: you.',
       sub: 'Sharing your inner world is a big ask. Here is what we would want to know before typing a word.',
       cards: [
         {
