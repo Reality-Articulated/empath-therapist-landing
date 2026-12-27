@@ -14,6 +14,11 @@
       "source": "/whyempath",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/survey",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "rewrites": [

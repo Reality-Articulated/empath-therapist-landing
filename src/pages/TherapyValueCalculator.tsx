@@ -59,7 +59,7 @@ export default function TherapyValueCalculator() {
     if (!leadEmail) return;
     
     setEmailSubmitting(true);
-    posthog.capture('calculator_email_captured', { email: leadEmail });
+    posthog.capture('calculator_email_captured');
 
     try {
       const response = await fetch('/api/client-lead', {
@@ -81,7 +81,7 @@ export default function TherapyValueCalculator() {
       }
       
       setHasEnteredEmail(true);
-      posthog.capture('calculator_access_granted', { email: leadEmail });
+      posthog.capture('calculator_access_granted');
       toast.success('Welcome! Here\'s your calculator.');
     } catch (err) {
       toast.error('Something went wrong. Please try again.');

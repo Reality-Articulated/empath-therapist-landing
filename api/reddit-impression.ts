@@ -35,8 +35,6 @@ export default async function handler(req: any, res: any) {
       utm_content,
       utm_term,
       user_agent,
-      ip,
-      ...additionalParams
     } = params;
 
     // Generate a unique ID for this impression event
@@ -54,8 +52,6 @@ export default async function handler(req: any, res: any) {
       utm_term,
       timestamp: new Date().toISOString(),
       user_agent: user_agent || req.headers['user-agent'],
-      ip: ip || req.headers['x-forwarded-for'] || req.connection?.remoteAddress,
-      ...additionalParams,
     };
 
     // Log to PostHog if configured

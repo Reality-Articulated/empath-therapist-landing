@@ -45,7 +45,6 @@ Both endpoints capture the following information to PostHog:
 - **Metadata:**
   - Timestamp
   - User agent
-  - IP address (for geographic analysis)
 
 ## PostHog Events
 

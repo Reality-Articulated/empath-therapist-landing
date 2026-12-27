@@ -32,12 +32,14 @@ export default function DemoRequestForm({
     setState('sending');
     setErrorText(null);
     posthog.capture('therapist_demo_requested', { has_times: !!form.times.trim(), has_practice: !!form.practice.trim() });
+    let status: number | null = null;
     try {
       const res = await fetch(DEMO_REQUEST_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...form, source }),
       });
+      status = res.status;
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(data?.error || "We couldn't send your request. Please try the chat instead.");
@@ -45,7 +47,7 @@ export default function DemoRequestForm({
       posthog.capture('therapist_demo_sent');
       setState('sent');
     } catch (err) {
-      posthog.capture('therapist_demo_failed', { message: err instanceof Error ? err.message : String(err) });
+      posthog.capture('therapist_demo_failed', { status: status ?? 'network_error' });
       setErrorText(err instanceof Error ? err.message : "We couldn't send your request. Please try the chat instead.");
       setState('error');
     }

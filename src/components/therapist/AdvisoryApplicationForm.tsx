@@ -60,6 +60,7 @@ export default function AdvisoryApplicationForm() {
       .filter(Boolean)
       .join(' ');
 
+    let status: number | null = null;
     try {
       const res = await fetch(APPLICATION_ENDPOINT, {
         method: 'POST',
@@ -73,6 +74,7 @@ export default function AdvisoryApplicationForm() {
           source: APPLICATION_SOURCE,
         }),
       });
+      status = res.status;
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(data?.error || SEND_FAILED);
@@ -80,7 +82,7 @@ export default function AdvisoryApplicationForm() {
       posthog.capture('advisory_application_sent');
       setState('sent');
     } catch (err) {
-      posthog.capture('advisory_application_failed', { message: err instanceof Error ? err.message : String(err) });
+      posthog.capture('advisory_application_failed', { status: status ?? 'network_error' });
       setErrorText(err instanceof Error ? err.message : SEND_FAILED);
       setState('error');
     }

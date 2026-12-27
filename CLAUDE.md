@@ -106,33 +106,6 @@ in `CONVERSION_LABELS` are empty until the actions exist in Google Ads; an
 unlabeled conversion is a silent no-op. `gclid`/`gbraid`/`wbraid` are captured
 alongside the UTM params in `App.tsx` for a future offline-conversion join.
 
-### Campaign survey page (`/survey`)
-
-`src/pages/SurveyPage.tsx` — chrome-less (in the `hideNavbar` list), noindex,
-deliberately NOT in the sitemap. Opened by the iOS marketing-campaign bottom
-sheet with `?cid={client_id}&theme=dark|light&utm_campaign=<name>` (iOS
-substitutes the placeholder; `cid` is absent for anonymous/web visitors).
-Questions are a typed config array at the top of the file (single / multi
-with max-selections + exclusive options / matrix, conditional follow-ups,
-inline "Other" text) — **bump `SURVEY_ID` whenever questions change** so
-analytics don't mix across versions.
-
-Dual write on every answer:
-1. **Upsert to empath-heroku** `POST https://app.empathdash.com/api/survey/response`,
-   keyed by a per-session response UUID — fire-and-forget with `keepalive`
-   (never blocks the UI; partial responses from abandoners are the point).
-   This is the **system of record**, encrypted at rest, aggregated in
-   empath-admin → Survey Feedback.
-2. **PostHog events** (`survey_viewed` / `survey_answer` / `survey_completed`)
-   for funnels — multi-selects fire one event per selected option because
-   PostHog breakdowns can't split array properties. Note posthog-js silently
-   drops events from bot UAs / `navigator.webdriver` / HeadlessChrome
-   `userAgentData` — headless tests must override all three.
-
-Contact (name/email) is optional; there is no login. **A new campaign survey
-needs only this file**: edit the questions, bump `SURVEY_ID`, point the
-campaign URL at `/survey` — backend and admin need no changes.
-
 ### "Empath calls you" (`/call-me` + homepage Channels section)
 
 `src/pages/CallMePage.tsx` — chrome-less (in the `hideNavbar` list), indexed
