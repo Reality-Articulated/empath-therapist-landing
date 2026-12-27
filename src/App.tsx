@@ -15,7 +15,6 @@ import TransparencyPage from './pages/TransparencyPage';
 import TherapyValueCalculator from './pages/TherapyValueCalculator';
 import TherapyValueCalculatorDirect from './pages/TherapyValueCalculatorDirect';
 import AIReadinessQuiz from './pages/AIReadinessQuiz';
-import SurveyPage from './pages/SurveyPage';
 import CallMePage from './pages/CallMePage';
 import UpgradePage from './pages/UpgradePage';
 import BlogsPage from './pages/BlogsPage';
@@ -66,7 +65,6 @@ function App() {
     // Track page view
     posthog.capture('$pageview', {
       path: location.pathname,
-      search: location.search,
       ...adParams
     });
   }, [location]);
@@ -81,7 +79,7 @@ function App() {
     basePath.startsWith('/atman') ||
     basePath.startsWith('/app') ||
     basePath.startsWith('/blog/') ||
-    ['/', '/therapist', '/advisory', '/pledge', '/transparency', '/about-atman', '/quiz', '/survey', '/upgrade', '/call-me', '/blog', '/blogs'].includes(basePath) ||
+    ['/', '/therapist', '/advisory', '/pledge', '/transparency', '/about-atman', '/quiz', '/upgrade', '/call-me', '/blog', '/blogs'].includes(basePath) ||
     phrasePages.some((p) => basePath === `/${p.slug}`);
 
   return (
@@ -103,7 +101,6 @@ function App() {
         <Route path="calculator" element={<TherapyValueCalculator />} />
         <Route path="calculator-direct" element={<TherapyValueCalculatorDirect />} />
         <Route path="quiz" element={<AIReadinessQuiz />} />
-        <Route path="survey" element={<SurveyPage />} />
         <Route path="call-me" element={<CallMePage />} />
         <Route path="upgrade" element={<UpgradePage />} />
         <Route path="science" element={<SciencePage />} />

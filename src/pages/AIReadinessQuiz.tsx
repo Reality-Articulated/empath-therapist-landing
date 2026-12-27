@@ -182,15 +182,8 @@ export default function AIReadinessQuiz() {
 
     // Track in PostHog
     posthog.capture('ai_readiness_quiz_completed', {
-      email: leadEmail,
-      name: leadName,
       totalScore,
-      resultTier,
-      answers: Object.entries(answers).map(([id, a]) => ({
-        question: id,
-        answer: a.label,
-        score: a.score
-      }))
+      resultTier
     });
 
     // Save to Google Sheets

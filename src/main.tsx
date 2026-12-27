@@ -12,6 +12,15 @@ const options = {
   api_host: import.meta.env.VITE_PUBLIC_POSTHOG_HOST,
   disable_toolbar: import.meta.env.PROD, // Disable toolbar in production
   opt_out_capture_by_default: false,
+  // PostHog has no BAA and pages hold phone, name and email inputs, so only
+  // the named events in the code are sent. Set here so project settings in
+  // PostHog cannot turn these on.
+  autocapture: false,
+  disable_session_recording: true,
+  disable_surveys: true,
+  capture_heatmaps: false,
+  capture_dead_clicks: false,
+  capture_exceptions: false,
   // Mirrors CTA events to Google Ads conversions — see src/utils/googleAds.ts.
   before_send: [googleAdsBeforeSend],
   loaded: function(posthog: PostHog) {
