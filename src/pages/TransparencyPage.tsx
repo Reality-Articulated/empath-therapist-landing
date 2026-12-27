@@ -70,12 +70,7 @@ const providers = [
   {
     name: 'OpenAI',
     role: 'Language models',
-    detail: 'Summaries, emotions, insights, and the AI chat.',
-  },
-  {
-    name: 'Deepgram',
-    role: 'Speech',
-    detail: 'Speech recognition and voice on phone calls.',
+    detail: 'Summaries, emotions, insights, the AI chat, speech to text, and the voice on calls.',
   },
   {
     name: 'Amazon Web Services',
