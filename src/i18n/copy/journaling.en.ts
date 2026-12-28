@@ -1103,31 +1103,4 @@ export const journalingEn = {
   },
 };
 
-// PostHog experiment `landing-hero-copy-4`: swaps ONLY the hero H1.
-// Deliberately NOT a key on `journalingEn` / `JournalingCopy`. Four arms:
-// the three leaders from v3 (16 arms, no significant winner at this traffic)
-// plus one therapy-focused headline that matches the "Make every session
-// count." section under the hero. PostHog needs an arm keyed `control`, so
-// the v3 leader ("Wish your AI actually knew you?") takes that key.
-// JournalingPage falls back to `hero` (the true default) whenever the
-// variant key doesn't match one of these. Keep the keys in sync with
-// scripts/create-hero-experiment-v4.mjs.
-export const heroExperimentV4: Record<string, { h1Pre: string; h1Highlight: string }> = {
-  control: {
-    h1Pre: 'Wish your AI',
-    h1Highlight: 'actually knew you?',
-  },
-  'venting-chatbot': {
-    h1Pre: 'Venting into a chatbot',
-    h1Highlight: 'that forgets by tomorrow?',
-  },
-  'ai-chats-disappear': {
-    h1Pre: 'Your AI chats',
-    h1Highlight: "don't have to disappear",
-  },
-  'therapy-session-count': {
-    h1Pre: 'Make every therapy session',
-    h1Highlight: 'count.',
-  },
-};
 export type JournalingCopy = typeof journalingEn;

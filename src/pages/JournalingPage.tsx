@@ -27,7 +27,6 @@ import {
 import logo from '../../public/empath-logo.png';
 import { Toaster } from 'react-hot-toast';
 import posthog from 'posthog-js';
-import { useFeatureFlagVariantKey } from 'posthog-js/react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import MessagingChannelsCarousel from '../components/MessagingChannelsCarousel';
@@ -39,7 +38,6 @@ import PhoneScreenshot from '../components/PhoneScreenshot';
 import DesktopQRCodes from '../components/DesktopQRCodes';
 import { WhatsAppIcon, AppleIcon } from '../components/ChannelIcons';
 import { useJournalingCopy } from '../i18n/copy';
-import { heroExperimentV4 } from '../i18n/copy/journaling.en';
 import { openSupportChat } from '../utils/supportChat';
 import { SMS_ENABLED } from '../utils/channels';
 import { useIsUSVisitor } from '../utils/geo';
@@ -113,19 +111,6 @@ function SpotlightText({
 export default function JournalingPage() {
   const c = useJournalingCopy();
   const h = c.home;
-  // PostHog experiment `landing-hero-copy-4`: 4-arm test (the three v3
-  // leaders plus one therapy-focused headline) swapping the hero H1 only
-  // (the subheadline that says what Empath is is shared by every arm).
-  // Anything else (flag missing, flags not yet loaded, bots, unmatched
-  // variant key) renders the default hero, which is also what the
-  // prerendered HTML contains, so SEO snapshots stay stable. Existing CTA
-  // click events carry the active flag, so they double as goal metrics.
-  // (v1 `landing-hero-copy` retired 2026-08-09; v2 `landing-hero-copy-2`
-  // retired when `chatgpt-context` won; v3 `landing-hero-copy-3`, 16 arms,
-  // retired 2026-11-29 with no significant winner.)
-  const heroVariant = useFeatureFlagVariantKey('landing-hero-copy-4');
-  const heroHeadline =
-    typeof heroVariant === 'string' && heroExperimentV4[heroVariant] ? heroExperimentV4[heroVariant] : c.hero;
   const refCode = getChannelRefCode();
   // The phone number only takes US calls: hide the call link entirely for
   // everyone else rather than showing one that won't work. Defaults to
@@ -251,8 +236,8 @@ export default function JournalingPage() {
             variants={fadeUp}
             className="mt-5 font-serif text-5xl font-medium leading-[1.05] tracking-tight text-stone-900 sm:text-6xl md:text-7xl"
           >
-            {heroHeadline.h1Pre}{' '}
-            <span className="italic text-[#1b8af1]">{heroHeadline.h1Highlight}</span>
+            {c.hero.h1Pre}{' '}
+            <span className="italic text-[#1b8af1]">{c.hero.h1Highlight}</span>
           </motion.h1>
 
           <motion.p variants={fadeUp} className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-stone-600 md:text-xl">

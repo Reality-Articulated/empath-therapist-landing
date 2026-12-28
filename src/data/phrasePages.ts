@@ -9,8 +9,8 @@
 // These phrases started as the arms of the retired PostHog experiment
 // `landing-hero-copy-3` (a runtime A/B swap on the homepage hero). The pages
 // here are a separate mechanism: fixed, always-indexed content at their own
-// URL. The current hero test is `heroExperimentV4` in
-// src/i18n/copy/journaling.en.ts.
+// URL. The homepage hero has no running test since 2026-12-28 (v4
+// `landing-hero-copy-4` ended; the H1 is the fixed `hero` copy).
 //
 // `intro` must be genuinely unique per page (not just a swapped headline) —
 // near-duplicate pages risk being treated as thin/duplicate content by
