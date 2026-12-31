@@ -16,12 +16,12 @@ import {
   StandOutMock,
   AskDataMock,
   CaseCompassMock,
+  MeasuresMock,
 } from '../components/therapist/DashboardMocks';
 import { openSupportChat } from '../utils/supportChat';
 
 import {
   Clock,
-  ClipboardCheck,
   TrendingUp,
   Users,
   HeartPulse,
@@ -146,13 +146,24 @@ const features = [
     title: 'White-Label Practice Extension',
     description: "Offer Empath under your own practice's name and colors, a premium touch that extends your care between sessions instead of ending at the door.",
   },
-  {
-    icon: ClipboardCheck,
-    tint: 'bg-blue-50 text-[#1b8af1]',
-    title: 'PHQ-9 and GAD-7, on your schedule',
-    description: 'Schedule a standard screener once, weekly, or every few weeks. The client answers it in their app, you see every score on a calendar and a trend, and a change beyond measurement noise is called out. Record an in-session result or correct an answer yourself, with the original kept.',
-    wide: true,
-  },
+];
+
+const screenerInstruments = [
+  { name: 'PHQ-9', measures: 'Depression' },
+  { name: 'GAD-7', measures: 'Anxiety' },
+  { name: 'WHO-5', measures: 'Wellbeing' },
+  { name: 'PHQ-2 and GAD-2', measures: 'Quick screens' },
+  { name: 'PCL-5', measures: 'Trauma-related stress' },
+  { name: 'K10', measures: 'Psychological distress' },
+  { name: 'AUDIT-C', measures: 'Alcohol use' },
+];
+
+const screenerPoints = [
+  'Schedule once, weekly, every two weeks, monthly, or every few days. The app reminds your client with a push and a card on their home screen.',
+  'Clients can start any check-in on their own, once a day each, and it lands on your calendar marked as client-started.',
+  'Empath scores every answer from the raw responses and calls out a change beyond measurement noise.',
+  'Record a result taken in session or correct an answer, and the original is always kept.',
+  'If the PHQ-9 self-harm item is endorsed, your client sees crisis lines right away and you get an email with no score in it. A notice, not a monitoring duty.',
 ];
 
 const offerItems = [
@@ -192,8 +203,8 @@ const faqs = [
     a: 'A short, plain-language brief: mood trends, notable events, people who came up, and a couple of signals worth raising, built from what your client shared since you last met. No raw transcripts unless you want them.',
   },
   {
-    q: 'Can I run PHQ-9 or GAD-7 through Empath?',
-    a: "Yes. From a client's page you schedule the PHQ-9 or GAD-7 once, weekly, every two weeks, monthly, or on your own interval, with a start day and a reminder time. The client gets a reminder in their app, answers it there, and the score lands on your dashboard: a calendar of every administration, a trend per measure with severity bands, and a note when a change is beyond measurement noise. You can also record a result taken in session or correct an answer, and the original is always kept. These are self-report measures, not assessments, and they are shared with you regardless of the client's sharing window because you asked for them.",
+    q: 'Which screeners can I run through Empath?',
+    a: "Eight: PHQ-9, GAD-7, WHO-5, PHQ-2, GAD-2, PCL-5, K10 and AUDIT-C. From a client's page you schedule one once, weekly, every two weeks, monthly, or on your own interval, with a start day and a reminder time. Clients can also start any of them on their own, once a day each, and those show on your calendar marked as client-started (AUDIT-C is client-started only until the next app update). The client gets a reminder in their app, answers it there, and the score lands on your dashboard: a calendar of every administration, a trend per measure with severity bands, and a note when a change is beyond measurement noise. You can also record a result taken in session or correct an answer, and the original is always kept. These are self-report measures, not assessments, and they are shared with you regardless of the client's sharing window because you asked for them.",
   },
   {
     q: "Can I offer this under my own practice's brand?",
@@ -654,7 +665,7 @@ export default function HomePage() {
               {features.map((feature) => (
                 <div
                   key={feature.title}
-                  className={`bg-white p-8 rounded-3xl border border-stone-200 shadow-soft ${feature.wide ? 'md:col-span-2' : ''}`}
+                  className="bg-white p-8 rounded-3xl border border-stone-200 shadow-soft"
                 >
                   <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 ${feature.tint}`}>
                     <feature.icon className="w-7 h-7" aria-hidden="true" />
@@ -690,6 +701,51 @@ export default function HomePage() {
                   <p className="text-stone-600">Session prep: focus, hypotheses, interventions, and homework ideas.</p>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ MEASUREMENT-BASED CARE (screeners) ============ */}
+      <section className="py-24 bg-white border-b border-stone-200">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div>
+              <p className={EYEBROW}>Measurement-based care</p>
+              <h2 className={H2}>See whether things are changing, not just how the week felt</h2>
+              <p className="text-lg text-stone-600 leading-relaxed mb-8">
+                Schedule standard self-report screeners from a client's page. They answer in the Empath app, and you
+                see every score on a calendar and a trend with severity bands.
+              </p>
+
+              <ul className="flex flex-wrap gap-2 mb-8" aria-label="Screeners included">
+                {screenerInstruments.map((instrument) => (
+                  <li
+                    key={instrument.name}
+                    className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-[#FAF9F6] px-3.5 py-1.5 text-sm"
+                  >
+                    <span className="font-semibold text-stone-900">{instrument.name}</span>
+                    <span className="text-stone-500">{instrument.measures}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <ul className="space-y-4 mb-6">
+                {screenerPoints.map((point) => (
+                  <li key={point} className="flex items-start gap-3 text-stone-700 leading-relaxed">
+                    <Check className="w-5 h-5 text-[#1b8af1] flex-shrink-0 mt-0.5" aria-hidden="true" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+
+              <p className="text-sm text-stone-500 leading-relaxed">
+                Included in every seat, the free ones too. These are self-report measures, not assessments. AUDIT-C can
+                be started by clients today; scheduling it comes with the next app update.
+              </p>
+            </div>
+            <div>
+              <MeasuresMock />
             </div>
           </div>
         </div>

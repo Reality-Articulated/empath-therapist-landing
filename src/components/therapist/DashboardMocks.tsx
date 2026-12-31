@@ -45,6 +45,8 @@ import {
  *   StandOutMock      -> MoodHighlights ("What Stands Out")
  *   AskDataMock       -> chat/ClientDataChatDrawer ("Chat With Data")
  *   CaseCompassMock   -> CaseCompass
+ *   MeasuresMock      -> measures/MeasuresTab (ScheduleStrip, MeasuresTrend,
+ *                        MeasuresCalendar)
  */
 
 // Mood colors used by the dashboard's "What Stands Out" chart (low to good).
@@ -674,3 +676,135 @@ export function CaseCompassMock() {
     </Frame>
   );
 }
+
+// Severity band fills, the same hexes as the dashboard's lib/screeners.ts.
+const BAND = {
+  minimal: '#22c55e',
+  mild: '#eab308',
+  moderate: '#f97316',
+  moderatelySevere: '#ef4444',
+  severe: '#b91c1c',
+};
+
+// PHQ-9 bands on its 0 to 27 scale, shaded behind the trend line.
+const phq9Bands = [
+  { min: 0, max: 4, fill: BAND.minimal },
+  { min: 5, max: 9, fill: BAND.mild },
+  { min: 10, max: 14, fill: BAND.moderate },
+  { min: 15, max: 19, fill: BAND.moderatelySevere },
+  { min: 20, max: 27, fill: BAND.severe },
+];
+
+// One fictional client's PHQ-9 every two weeks; the fourth they started themselves.
+const phq9Points = [
+  { score: 16, fill: BAND.moderatelySevere },
+  { score: 14, fill: BAND.moderate },
+  { score: 12, fill: BAND.moderate },
+  { score: 9, fill: BAND.mild, selfStarted: true },
+  { score: 7, fill: BAND.mild },
+];
+
+const TREND_W = 300;
+const TREND_H = 120;
+const trendY = (score: number) => TREND_H - (score / 27) * TREND_H;
+const trendX = (index: number) => 16 + index * ((TREND_W - 32) / (phq9Points.length - 1));
+
+const CalendarChip = ({ name, score, fill, note }: { name: string; score?: number; fill: string; note?: string }) => (
+  <span className="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[10px] font-semibold text-white" style={{ backgroundColor: fill }}>
+    {name}
+    {score !== undefined && <span className="font-bold">{score}</span>}
+    {note && <span className="font-medium opacity-90">{note}</span>}
+  </span>
+);
+
+/** The Measures tab: schedule strip, PHQ-9 trend over shaded bands, a week of the calendar. */
+export function MeasuresMock() {
+  return (
+    <Frame label="The Measures tab for one client. A PHQ-9 is scheduled every two weeks. The trend chart shows five scores falling from 16 to 7 across the shaded severity bands, with a note that it is down 9 points, a reliable change. Below, a week of the calendar shows the latest PHQ-9 and a WHO-5 the client started on their own.">
+      <BrowserBar title="app.empathdash.com · Jordan · Measures" />
+      <div className="p-5">
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <span className="flex items-center gap-2">
+            <Activity className="w-4 h-4 text-blue-600" />
+            <span className="text-base font-semibold tracking-tight text-stone-900">Measures</span>
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-blue-600 text-white text-[11px] font-semibold px-2.5 py-1">
+            <Plus className="w-3 h-3" />
+            Schedule a screener
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-1.5 mb-4">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 text-[11px] text-stone-700 px-2.5 py-1">
+            <Calendar className="w-3 h-3 text-stone-500" />
+            PHQ-9 · every 2 weeks · next Thu · 9 am
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 text-[11px] text-stone-700 px-2.5 py-1">
+            <Calendar className="w-3 h-3 text-stone-500" />
+            GAD-7 · monthly
+          </span>
+        </div>
+
+        <div className="rounded-xl border border-stone-200 bg-white p-3">
+          <div className="flex items-baseline justify-between mb-2">
+            <span className="text-sm font-semibold text-stone-900">Trend · PHQ-9</span>
+            <span className="text-[11px] text-stone-500">Last 3 months</span>
+          </div>
+          <svg viewBox={`0 0 ${TREND_W} ${TREND_H}`} className="w-full h-28" preserveAspectRatio="none">
+            {phq9Bands.map((band) => (
+              <rect
+                key={band.min}
+                x={0}
+                width={TREND_W}
+                y={trendY(band.max + 0.5)}
+                height={trendY(band.min - 0.5) - trendY(band.max + 0.5)}
+                fill={band.fill}
+                opacity={0.1}
+              />
+            ))}
+            <polyline
+              points={phq9Points.map((point, index) => `${trendX(index)},${trendY(point.score)}`).join(' ')}
+              fill="none"
+              stroke="#57534e"
+              strokeWidth={2}
+              vectorEffect="non-scaling-stroke"
+            />
+            {phq9Points.map((point, index) => (
+              <circle
+                key={index}
+                cx={trendX(index)}
+                cy={trendY(point.score)}
+                r={5}
+                fill={point.fill}
+                stroke={point.selfStarted ? '#1b8af1' : '#fff'}
+                strokeWidth={2}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          </svg>
+          <p className="text-xs text-stone-700 mt-2">
+            <ArrowDown className="inline w-3.5 h-3.5 text-emerald-600 -mt-0.5" /> Down 9 points since Oct 9, a reliable change.
+          </p>
+        </div>
+
+        <div className="mt-4 grid grid-cols-7 gap-1 text-center">
+          {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => (
+            <span key={index} className="text-[10px] font-medium text-stone-400">{day}</span>
+          ))}
+          {[22, 23, 24, 25, 26, 27, 28].map((date) => (
+            <span key={date} className="min-h-[3.25rem] rounded-lg border border-stone-200 bg-stone-50/50 p-1 text-left">
+              <span className="block text-[10px] text-stone-400 mb-1">{date}</span>
+              {date === 23 && <CalendarChip name="PHQ-9" score={7} fill={BAND.mild} />}
+              {date === 26 && <CalendarChip name="WHO-5" score={64} fill={BAND.minimal} />}
+            </span>
+          ))}
+        </div>
+        <p className="text-[11px] text-stone-500 mt-2 flex items-center gap-1.5">
+          <span className="inline-block w-2.5 h-2.5 rounded-full border-2 border-[#1b8af1] bg-white" />
+          The WHO-5 on the 26th was started by the client in the app.
+        </p>
+        <p className="text-[11px] text-stone-400 mt-3">Scored by Empath from the client's answers. Self-report measures, not assessments.</p>
+      </div>
+    </Frame>
+  );
+}
+
