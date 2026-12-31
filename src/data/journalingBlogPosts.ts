@@ -526,7 +526,7 @@ export const journalingBlogPosts: JournalingBlogPost[] = [
       body: [
         'A hot take that skips its own trade-offs is just marketing, so here are ours. Messaging channels are not end-to-end encrypted. Entries are encrypted at rest on our side and we do not train public models on them, but WhatsApp, Instagram, Messenger and Telegram all sit between you and us, and they can see that you messaged Empath. If a thought is sensitive enough that metadata matters, write it in the app, or keep it in something built for secrecy.',
         'SMS is United States only. Everything else in this article works internationally, and we would rather say that precisely than imply a global text-us-anywhere that does not exist: outside the US, WhatsApp, Telegram, Instagram and Messenger are the channels that reach us. The same US boundary applies to phone calls and to any SMS we would send you, which produces one specific gap worth naming: a reminder you set from chat is delivered by text, so if you are outside the US, set reminders in the app instead, where push notifications work anywhere.',
-        'And the honest limit of the whole premise: chat is the best place in the world to capture a life, and a bad place to read one. Mood trends, emotion breakdowns, the weekly and monthly patterns, the Deeper Insights that synthesize a month of messages into recurring stressors and what your good weeks have in common — none of that belongs in a text thread, and we do not try to force it there. It lives in the iOS app, or at empathdash.com/atman if you are on Android or a desktop. That is what the icon is for. Capture where you already are; review somewhere built for reviewing.',
+        'And the honest limit of the whole premise: chat is the best place in the world to capture a life, and a bad place to read one. Mood trends, emotion breakdowns, the weekly and monthly patterns, the Deeper Insights that synthesize a month of messages into recurring stressors and what your good weeks have in common — none of that belongs in a text thread, and we do not try to force it there. It lives in the iOS app. That is what the icon is for. Capture where you already are; review somewhere built for reviewing.',
       ],
     },
     {
@@ -560,7 +560,7 @@ export const journalingBlogPosts: JournalingBlogPost[] = [
     {
       question: 'Do I need to install the Empath app at all?',
       answer:
-        'Not to journal. Capturing entries, asking questions about your own history, reading old entries back and setting reminders all happen in the chat. The app is where the visual layer lives — mood trends, emotion breakdowns and the deeper pattern analysis — and there is a web version at empathdash.com/atman if you are on Android or a computer.',
+        'Not to journal. Capturing entries, asking questions about your own history, reading old entries back and setting reminders all happen in the chat. The app is where the visual layer lives — mood trends, emotion breakdowns and the deeper pattern analysis.',
     },
     {
       question: 'Is journaling over WhatsApp or Instagram private?',

@@ -19,6 +19,21 @@
       "source": "/survey",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/atman",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/atman/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-atman",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "rewrites": [

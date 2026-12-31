@@ -6,7 +6,6 @@ import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import AdvisoryPage from './pages/AdvisoryPage';
 import SupportChatFallback from './components/SupportChatFallback';
-import AtmanPage from './pages/AtmanPage';
 import JournalingPage from './pages/JournalingPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
@@ -76,10 +75,9 @@ function App() {
   }, [basePath]);
 
   const hideNavbar =
-    basePath.startsWith('/atman') ||
     basePath.startsWith('/app') ||
     basePath.startsWith('/blog/') ||
-    ['/', '/therapist', '/advisory', '/pledge', '/transparency', '/about-atman', '/quiz', '/upgrade', '/call-me', '/blog', '/blogs'].includes(basePath) ||
+    ['/', '/therapist', '/advisory', '/pledge', '/transparency', '/quiz', '/upgrade', '/call-me', '/blog', '/blogs'].includes(basePath) ||
     phrasePages.some((p) => basePath === `/${p.slug}`);
 
   return (
@@ -89,8 +87,6 @@ function App() {
         <Route index element={<JournalingPage />} />
         <Route path="therapist" element={<HomePage />} />
         <Route path="advisory" element={<AdvisoryPage />} />
-        <Route path="atman/*" element={<AtmanPage src="https://atman-gamma.vercel.app/" />} />
-        <Route path="about-atman" element={<AtmanPage src="https://atman-gamma.vercel.app/about-atman" />} />
         <Route path="app" element={<JournalingPage />} />
         <Route path="app/blog" element={<JournalingBlogsPage />} />
         <Route path="app/blog/:slug" element={<JournalingBlogPostPage />} />

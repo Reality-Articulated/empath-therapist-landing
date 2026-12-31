@@ -6,10 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Marketing site for Empath, deployed on Vercel as `https://www.empathdash.com`. A single Vite + React 18 + TypeScript SPA serves two audiences from one codebase:
 
-- **Consumer / journaling app funnel** — `/`, `/app`, `/about-atman`, `/quiz`, `/app/blog/*`
+- **Consumer / journaling app funnel** — `/`, `/app`, `/quiz`, `/app/blog/*`
 - **Therapist-facing marketing** — `/therapist`, `/advisory`, `/science`, `/calculator`, `/blog/*`
 
-`/atman/*` and `/about-atman` proxy a separate app (`https://atman-gamma.vercel.app/`) via an iframe wrapper (`AtmanPage`).
+`/atman/*` and `/about-atman` redirect to `/` (`vercel.json`): the atman web app they used to frame was retired on 2026-12-31. Never link to it again.
 
 ## Commands
 
@@ -32,9 +32,8 @@ There is no test runner configured.
 
 - `/` → `JournalingPage` (consumer landing, **not** the therapist page)
 - `/therapist` → `HomePage` (therapist landing)
-- `/atman/*` → iframe of the external Atman app
 
-The Navbar and Footer are conditionally hidden by a `hideNavbar` predicate in `App.tsx` for routes that render their own chrome (`/atman*`, `/app*`, `/`, `/therapist`, `/about-atman`, `/quiz`, and the therapist blog `/blog*`, which renders `TherapistHeader` / `TherapistFooter`). When adding a page that doesn't want the shared chrome, update that predicate.
+The Navbar and Footer are conditionally hidden by a `hideNavbar` predicate in `App.tsx` for routes that render their own chrome (`/app*`, `/`, `/therapist`, `/quiz`, and the therapist blog `/blog*`, which renders `TherapistHeader` / `TherapistFooter`). When adding a page that doesn't want the shared chrome, update that predicate.
 
 `vercel.json` rewrites **all** paths to `/index.html` so deep links work on Vercel; without it, only `/` resolves on hard refresh.
 

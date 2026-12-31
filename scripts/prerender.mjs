@@ -334,7 +334,7 @@ function renderStaticArticle(route, canonical) {
         <section class="pr-cta">
           <h2>Turn reflection into action with Empath</h2>
           <p>Call, text, or type what is happening, notice recurring patterns, and keep your next step connected to the moment that created it.</p>
-          <a href="${SITE_URL}/atman/">Try Empath free</a>
+          <a href="${SITE_URL}/">Try Empath free</a>
         </section>
         <p class="pr-meta">This article is educational and is not a substitute for professional mental health advice. Canonical URL: <a href="${canonical}">${canonical}</a></p>
       </article>
